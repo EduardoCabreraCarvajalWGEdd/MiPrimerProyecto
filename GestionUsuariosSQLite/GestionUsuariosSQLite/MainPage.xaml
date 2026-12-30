@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GestionUsuariosSQLite.MainPage"
+    Title="Gestión de Usuarios"
+    BackgroundColor="#F1F5F9">
+
+    <Grid Padding="30"
+          RowDefinitions="Auto,*"
+          ColumnDefinitions="*"
+          RowSpacing="25">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
+            <Label
+                Text="Sistema de Gestión de Usuarios"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#1E293B"/>
+
+            <Label
+                Text="Administración de registros mediante SQLite"
+                FontSize="14"
+                TextColor="#64748B"/>
+        </VerticalStackLayout>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="320,*"
+              ColumnSpacing="25">
+
+            <!-- FORMULARIO -->
+            <Border Grid.Column="0"
+                    BackgroundColor="White"
+                    Padding="20"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                <ScrollView>
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="Datos del usuario"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#1E293B"/>
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#E2E8F0"/>
+
+                    <Label
+                        Text="Nombre"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="NombreEntry"
+                        Placeholder="Escriba el nombre"
+                        TextColor="#1E293B"
+                        BackgroundColor="#F8FAFC"/>
+
+                    <Label
+                        Text="Apellido"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="ApellidoEntry"
+                        Placeholder="Escriba el apellido"
+                        TextColor="#1E293B"
+                        BackgroundColor="#F8FAFC"/>
+
+                    <Button
+                        Text="Registrar usuario"
+                        BackgroundColor="#16A34A"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="45"
+                        Clicked="OnRegistrarClicked"/>
+
+                    <Button
+                        Text="Actualizar usuario"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="45"
+                        Clicked="OnActualizarClicked"/>
+
+                    <Button
+                        Text="Eliminar usuario"
+                        BackgroundColor="#DC2626"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="45"
+                        Clicked="OnEliminarClicked"/>
+
+                    <Button
+                        Text="Limpiar campos"
+                        BackgroundColor="#64748B"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="45"
+                        Clicked="OnLimpiarClicked"/>
+
+                    <Label
+                        Text="Seleccione un usuario de la tabla para editarlo o eliminarlo."
+                        FontSize="12"
+                        TextColor="#64748B"
+                        LineBreakMode="WordWrap"/>
+
+                </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+
+            <!-- LISTADO DE USUARIOS -->
+            <Border Grid.Column="1"
+                    BackgroundColor="White"
+                    Padding="20"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 12">
+
+                <Grid RowDefinitions="Auto,Auto,*" RowSpacing="15">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="Usuarios registrados"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#1E293B"
+                            VerticalOptions="Center"/>
+
+                        <Button
+                            Grid.Column="1"
+                            Text="Actualizar lista"
+                            BackgroundColor="#0F172A"
+                            TextColor="White"
+                            Clicked="OnRecargarClicked"/>
+                    </Grid>
+
+                    <Grid
+                        Grid.Row="1"
+                        ColumnDefinitions="70,*,*"
+                        Padding="12"
+                        BackgroundColor="#E2E8F0">
+
+                        <Label Text="ID"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+
+                        <Label Grid.Column="1"
+                               Text="NOMBRE"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+
+                        <Label Grid.Column="2"
+                               Text="APELLIDO"
+                               FontAttributes="Bold"
+                               TextColor="#334155"/>
+
+                    </Grid>
+
+                    <CollectionView
+                        Grid.Row="2"
+                        x:Name="UsuariosCollection"
+                        SelectionMode="Single"
+                        SelectionChanged="OnUsuarioSeleccionado">
+
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout
+                                Padding="30"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="No hay usuarios registrados"
+                                    TextColor="#64748B"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Grid
+                                    ColumnDefinitions="70,*,*"
+                                    Padding="12">
+
+                                    <Label
+                                        Text="{Binding Id}"
+                                        TextColor="#334155"
+                                        VerticalOptions="Center"/>
+
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding Nombre}"
+                                        TextColor="#334155"
+                                        VerticalOptions="Center"/>
+
+                                    <Label
+                                        Grid.Column="2"
+                                        Text="{Binding Apellido}"
+                                        TextColor="#334155"
+                                        VerticalOptions="Center"/>
+
+                                </Grid>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </Grid>
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
